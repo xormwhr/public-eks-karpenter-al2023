@@ -1,0 +1,55 @@
+# ==============================================================================
+# Won Coding - Terraform 및 프로젝트 gitignore 설정
+# ==============================================================================
+
+# 1. 사용자 요구사항: 문서 폴더 git 추적 제외
+docs/
+
+# 2. 테라폼 로컬 캐시 및 모듈 디렉터리
+**/.terraform/
+.terraform/
+
+# 3. 테라폼 상태(State) 파일 및 백업 파일
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# 4. 테라폼 실행 계획(Plan) 파일
+*.tfplan
+*.plan
+plan.out
+
+# 5. 민감 정보 및 사용자 변수 파일 (tfvars)
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+
+# 6. 테라폼 재정의(Override) 파일
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# 7. 테라폼 CLI 개인 설정 및 로그 파일
+.terraformrc
+terraform.rc
+crash.log
+crash.*.log
+*.log
+
+# 8. 개발 환경 변수 및 비밀키 파일
+.env
+.env.*
+
+# 9. OS 및 IDE 임시 파일
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
