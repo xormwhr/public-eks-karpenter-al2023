@@ -2,7 +2,7 @@
 
 이 프로젝트는 Amazon Linux 2023(AL2023) AMI를 EKS Managed Node Group에 적용하고, Karpenter 및 Cluster Autoscaler(CA)를 활용하여 EKS 환경의 오토스케일링 인프라를 안정적으로 구축하기 위한 테라폼 코드베이스입니다.
 
-재사용 가능한 모듈 구조(`modules/`)와 다중 격리 환경(`environments/`) 구조를 취하여 효율적인 환경 관리 및 확장성을 제공하며, 테라폼 원격 상태(State) 백엔드를 자체 구축하는 부트스트랩 구성이 포함되어 있습니다.
+재사용 가능한 모듈 구조(`modules/`)와 다중 격리 환경(`environments/`) 구조를 취하여 효율적인 환경 관리 및 확장성을 제공하며, 테라폼 원격 상태(State) 백엔드를 자체 구축하는 부트스트랩 구성이 포함되어 있습니다. (Terraform 1.10+ Native S3 Lock 및 DynamoDB Lock 모두 지원)
 
 ---
 
@@ -56,21 +56,21 @@ EKS 클러스터의 핵심 에이전트는 무분별한 자동 업데이트에 �
 
 ```mermaid
 graph TD
-    subgraph AWS Cloud Level (Terraform)
+    subgraph aws_cloud ["AWS Cloud Level (Terraform)"]
         VPC[AWS VPC] --> EKS[EKS Cluster 1.36]
         EKS --> Addons[EKS Managed Add-ons]
-        EKS --> IAM[IAM Roles for Service Accounts - IRSA]
+        EKS --> IAM["IAM Roles for Service Accounts (IRSA)"]
     end
 
-    subgraph Kubernetes Cluster Level (ArgoCD GitOps)
+    subgraph k8s_cluster ["Kubernetes Cluster Level (ArgoCD GitOps)"]
         EKS --> Boot[ArgoCD Bootstrap]
-        Boot --> RootApp[Root Application - App of Apps]
+        Boot --> RootApp["Root Application (App of Apps)"]
         
         RootApp --> PlatformApp[Platform Addons Application]
         RootApp --> ServiceApp[Business Service Application]
         
-        PlatformApp --> KarpenterRes[Karpenter NodePool / EC2NodeClass]
-        PlatformApp --> Ingress[Ingress Nginx / Cert Manager]
+        PlatformApp --> KarpenterRes["Karpenter NodePool / EC2NodeClass"]
+        PlatformApp --> Ingress["Ingress Nginx / Cert Manager"]
         
         ServiceApp --> Front[Frontend App]
         ServiceApp --> Back[Backend App]
